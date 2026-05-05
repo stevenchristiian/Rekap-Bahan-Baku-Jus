@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rekap Bahan Baku — Outlet</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --surface2: #F0EDE6;
+    --border: #E2DDD6;
+    --border2: #C8C2B8;
+    --text: #1A1714;
+    --text2: #6B6560;
+    --text3: #9E9890;
+    --renon: #0F6E56;
+    --renon-light: #E1F5EE;
+    --teuku: #185FA5;
+    --teuku-light: #E6F1FB;
+    --accent: #D85A30;
+    --accent-light: #FAECE7;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+  .nav-brand span { color: var(--accent); }
+  .nav-tabs { display: flex; gap: 4px; }
+  .nav-tab {
+    padding: 7px 16px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all .15s;
+    font-weight: 400;
+  }
+  .nav-tab:hover { background: var(--surface2); color: var(--text); }
+  .nav-tab.active { background: var(--text); color: #fff; font-weight: 500; }
+
+  /* LAYOUT */
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; }
+
+  .page { display: none; }
+  .page.active { display: block; animation: fadeIn .2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* CONFIG BANNER */
+  .config-banner {
+    background: var(--accent-light);
+    border: 1px solid #F0997B;
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    color: #993C1D;
+  }
+  .config-banner.ok { background: var(--renon-light); border-color: #5DCAA5; color: #0F6E56; }
+  .config-banner svg { flex-shrink: 0; }
+
+  /* SECTION HEADER */
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: var(--text);
+    margin-bottom: 24px;
+    letter-spacing: -0.5px;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .outlet-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .outlet-pill.renon { background: var(--renon-light); color: var(--renon); }
+  .outlet-pill.teuku { background: var(--teuku-light); color: var(--teuku); }
+  .outlet-dot { width: 7px; height: 7px; border-radius: 50%; }
+  .outlet-dot.renon { background: var(--renon); }
+  .outlet-dot.teuku { background: var(--teuku); }
+
+  /* FORM */
+  .form-date-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text2);
+  }
+  .form-label small {
+    font-weight: 400;
+    color: var(--text3);
+    margin-left: 4px;
+  }
+  .input-row {
+    display: flex;
+    align-items: center;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    transition: border-color .15s;
+  }
+  .input-row:focus-within { border-color: var(--border2); }
+  .input-row input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 10px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    outline: none;
+    min-width: 0;
+  }
+  .input-row input::placeholder { color: var(--text3); }
+  .input-unit {
+    padding: 0 12px;
+    font-size: 12px;
+    color: var(--text3);
+    border-left: 1px solid var(--border);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    white-space: nowrap;
+  }
+  select {
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    outline: none;
+    cursor: pointer;
+    transition: border-color .15s;
+  }
+  select:focus { border-color: var(--border2); }
+
+  .items-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+
+  /* SUBMIT BUTTON */
+  .btn-primary {
+    width: 100%;
+    padding: 13px;
+    background: var(--text);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: opacity .15s;
+    position: relative;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-secondary {
+    padding: 9px 20px;
+    background: transparent;
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .btn-secondary:hover { background: var(--surface2); }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--text);
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 99px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+    z-index: 999;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.error { background: var(--accent); }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+  /* LAPORAN PAGE */
+  .filter-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    align-items: flex-end;
+  }
+  .filter-row .form-group { flex: 1; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+  .stat-label { font-size: 12px; color: var(--text3); font-weight: 500; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+  .stat-value { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--text); }
+  .stat-value.renon { color: var(--renon); }
+  .stat-value.teuku { color: var(--teuku); }
+
+  /* DETAIL TABLE */
+  .detail-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .detail-table th {
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--text3);
+    border-bottom: 1px solid var(--border);
+  }
+  .detail-table th:last-child, .detail-table td:last-child { text-align: right; }
+  .detail-table th:nth-child(2), .detail-table td:nth-child(2) { text-align: center; }
+  .detail-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--text); }
+  .detail-table tr:last-child td { border-bottom: none; }
+  .detail-table tr:hover td { background: var(--bg); }
+  .detail-table .subtotal td {
+    font-weight: 500;
+    background: var(--surface2);
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+  }
+
+  /* EXPORT */
+  .export-row { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+
+  /* SETTINGS */
+  .settings-group { margin-bottom: 28px; }
+  .settings-group-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text2);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .settings-row:last-child { border-bottom: none; }
+  .settings-key { font-size: 14px; color: var(--text2); }
+  .settings-val { font-size: 14px; font-weight: 500; color: var(--text); font-family: monospace; }
+  .settings-input { width: 360px; }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text3);
+  }
+  .empty-state-icon { font-size: 40px; margin-bottom: 12px; }
+  .empty-state p { font-size: 15px; }
+
+  /* SPINNER */
+  .spinner {
+    display: inline-block;
+    width: 16px; height: 16px;
+    border: 2px solid rgba(255,255,255,.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* LOG TABLE */
+  .log-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .log-table th { padding: 8px 10px; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--text3); border-bottom: 1px solid var(--border); }
+  .log-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); color: var(--text); }
+  .log-table tr:last-child td { border-bottom: none; }
+
+  @media (max-width: 580px) {
+    .items-grid { grid-template-columns: 1fr; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+    .form-date-row { grid-template-columns: 1fr; }
+    .filter-row { flex-direction: column; }
+    .settings-input { width: 100%; }
+    nav { padding: 0 12px; }
+    .nav-brand { font-size: 15px; }
+    .nav-tab { padding: 6px 10px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">bahan<span>baku</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('input')">Input Harian</button>
+    <button class="nav-tab" onclick="showPage('laporan')">Laporan</button>
+    <button class="nav-tab" onclick="showPage('settings')">Pengaturan</button>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- ===== INPUT PAGE ===== -->
+  <div class="page active" id="page-input">
+    <div class="section-eyebrow">Input Harian</div>
+    <div class="section-title">Catat pengeluaran hari ini</div>
+
+    <div class="config-banner" id="config-status">
+      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Belum terhubung ke Google Sheets. <strong style="margin-left:4px;">Isi pengaturan dulu →</strong>
+    </div>
+
+    <!-- DATE -->
+    <div class="card">
+      <div class="form-date-row">
+        <div class="form-group">
+          <label class="form-label">Tanggal</label>
+          <div class="input-row">
+            <input type="date" id="inp-tanggal" style="cursor:pointer;">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Outlet</label>
+          <select id="inp-outlet">
+            <option value="Renon">Renon</option>
+            <option value="Teuku Umar">Teuku Umar</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- BAHAN BAKU -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div style="font-size:14px; font-weight:500;">Bahan Baku</div>
+          <div style="font-size:12px;color:var(--text3);">Kosongkan jika tidak ada pembelian</div>
+        </div>
+      </div>
+      <div class="items-grid">
+        <div class="form-group">
+          <label class="form-label">SKM Putih <small>Rp 12.000/kaleng</small></label>
+          <div class="input-row">
+            <input type="number" id="inp-skm-putih" min="0" placeholder="0">
+            <span class="input-unit">kaleng</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">SKM Coklat <small>Rp 510.000/dus</small></label>
+          <div class="input-row">
+            <input type="number" id="inp-skm-coklat" min="0" placeholder="0">
+            <span class="input-unit">dus</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Minyak <small>Rp 22.000/liter</small></label>
+          <div class="input-row">
+            <input type="number" id="inp-minyak" min="0" placeholder="0">
+            <span class="input-unit">liter</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Keju <small>Rp 5.400/pcs</small></label>
+          <div class="input-row">
+            <input type="number" id="inp-keju" min="0" placeholder="0">
+            <span class="input-unit">pcs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PREVIEW TOTAL -->
+      <div class="divider"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:14px;color:var(--text2);">Estimasi total hari ini</span>
+        <span style="font-size:20px;font-family:'DM Serif Display',serif;" id="preview-total">Rp 0</span>
+      </div>
+
+      <button class="btn-primary" id="btn-submit" onclick="submitData()">
+        Simpan ke Google Sheets
+      </button>
+    </div>
+
+    <!-- LOG HARI INI -->
+    <div class="card" id="log-card" style="display:none;">
+      <div style="font-size:14px;font-weight:500;margin-bottom:14px;">Sudah disimpan hari ini</div>
+      <div id="log-container"></div>
+    </div>
+  </div>
+
+  <!-- ===== LAPORAN PAGE ===== -->
+  <div class="page" id="page-laporan">
+    <div class="section-eyebrow">Laporan Bulanan</div>
+    <div class="section-title">Rekap pengeluaran</div>
+
+    <div class="filter-row">
+      <div class="form-group">
+        <label class="form-label">Bulan</label>
+        <select id="lap-bulan" onchange="loadLaporan()">
+          <option value="1">Januari</option><option value="2">Februari</option>
+          <option value="3">Maret</option><option value="4">April</option>
+          <option value="5" selected>Mei</option><option value="6">Juni</option>
+          <option value="7">Juli</option><option value="8">Agustus</option>
+          <option value="9">September</option><option value="10">Oktober</option>
+          <option value="11">November</option><option value="12">Desember</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tahun</label>
+        <select id="lap-tahun" onchange="loadLaporan()">
+          <option value="2024">2024</option>
+          <option value="2025">2025</option>
+          <option value="2026" selected>2026</option>
+        </select>
+      </div>
+      <button class="btn-secondary" onclick="loadLaporan()">Muat Data</button>
+    </div>
+
+    <div id="laporan-content">
+      <div class="empty-state">
+        <div class="empty-state-icon">📊</div>
+        <p>Klik "Muat Data" untuk menampilkan laporan</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SETTINGS PAGE ===== -->
+  <div class="page" id="page-settings">
+    <div class="section-eyebrow">Pengaturan</div>
+    <div class="section-title">Koneksi & Konfigurasi</div>
+
+    <div class="card">
+      <div class="settings-group">
+        <div class="settings-group-title">Google Sheets API</div>
+        <div class="form-group" style="margin-bottom:14px;">
+          <label class="form-label">API Key</label>
+          <div class="input-row settings-input">
+            <input type="password" id="set-api-key" placeholder="AIza..." style="font-family:monospace;font-size:13px;">
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:14px;">
+          <label class="form-label">Spreadsheet ID</label>
+          <div class="input-row settings-input">
+            <input type="text" id="set-sheet-id" placeholder="1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms" style="font-family:monospace;font-size:13px;">
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:4px;">
+          <label class="form-label">Nama Sheet Tab <small>(default: Data)</small></label>
+          <div class="input-row settings-input">
+            <input type="text" id="set-sheet-name" placeholder="Data" style="font-size:13px;">
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">Harga Bahan Baku (Rp)</div>
+        <div class="items-grid">
+          <div class="form-group">
+            <label class="form-label">SKM Putih / kaleng</label>
+            <div class="input-row"><input type="number" id="set-p-skm-putih" value="12000"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">SKM Coklat / dus</label>
+            <div class="input-row"><input type="number" id="set-p-skm-coklat" value="510000"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Minyak / liter</label>
+            <div class="input-row"><input type="number" id="set-p-minyak" value="22000"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Keju / pcs</label>
+            <div class="input-row"><input type="number" id="set-p-keju" value="5400"></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="saveSettings()">Simpan Pengaturan</button>
+    </div>
+
+    <div class="card" style="margin-top:0;">
+      <div class="settings-group-title" style="margin-bottom:14px;">Panduan Setup Cepat</div>
+      <ol style="font-size:14px;color:var(--text2);line-height:2;padding-left:18px;">
+        <li>Buka file <strong>PANDUAN_SETUP.md</strong> yang sudah di-download</li>
+        <li>Ikuti langkah-langkah setup Google Cloud & Sheets API</li>
+        <li>Masukkan API Key & Spreadsheet ID di form di atas</li>
+        <li>Pastikan Google Sheet sudah dibuat dengan tab bernama <strong>Data</strong></li>
+        <li>Coba input data pertama!</li>
+      </ol>
+    </div>
+  </div>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── CONFIG ───────────────────────────────────────────────────────────────────
+let CFG = {
+  apiKey: '',
+  sheetId: '',
+  sheetName: 'Data',
+  harga: { skmPutih: 12000, skmCoklat: 510000, minyak: 22000, keju: 5400 }
+};
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+function init() {
+  const saved = localStorage.getItem('bahan-baku-cfg');
+  if (saved) {
+    try { CFG = { ...CFG, ...JSON.parse(saved) }; } catch(e) {}
+  }
+  loadSettingsUI();
+  updateConfigBanner();
+  setTodayDate();
+  updatePreview();
+  loadTodayLog();
+  ['inp-skm-putih','inp-skm-coklat','inp-minyak','inp-keju'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updatePreview);
+  });
+}
+
+function setTodayDate() {
+  const today = new Date();
+  const y = today.getFullYear();
+  const m = String(today.getMonth()+1).padStart(2,'0');
+  const d = String(today.getDate()).padStart(2,'0');
+  document.getElementById('inp-tanggal').value = `${y}-${m}-${d}`;
+}
+
+function loadSettingsUI() {
+  document.getElementById('set-api-key').value = CFG.apiKey || '';
+  document.getElementById('set-sheet-id').value = CFG.sheetId || '';
+  document.getElementById('set-sheet-name').value = CFG.sheetName || 'Data';
+  document.getElementById('set-p-skm-putih').value = CFG.harga.skmPutih;
+  document.getElementById('set-p-skm-coklat').value = CFG.harga.skmCoklat;
+  document.getElementById('set-p-minyak').value = CFG.harga.minyak;
+  document.getElementById('set-p-keju').value = CFG.harga.keju;
+}
+
+function updateConfigBanner() {
+  const el = document.getElementById('config-status');
+  if (CFG.apiKey && CFG.sheetId) {
+    el.className = 'config-banner ok';
+    el.innerHTML = `<svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+      Terhubung ke Google Sheets. Sheet ID: <strong style="margin-left:4px;font-family:monospace;">${CFG.sheetId.substring(0,20)}…</strong>`;
+  } else {
+    el.className = 'config-banner';
+    el.innerHTML = `<svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Belum terhubung ke Google Sheets. <strong style="margin-left:4px;cursor:pointer;" onclick="showPage('settings')">Isi pengaturan dulu →</strong>`;
+  }
+}
+
+// ─── PAGE SWITCH ──────────────────────────────────────────────────────────────
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  const tabs = { input: 0, laporan: 1, settings: 2 };
+  document.querySelectorAll('.nav-tab')[tabs[name]].classList.add('active');
+}
+
+// ─── FORMAT ───────────────────────────────────────────────────────────────────
+function fmt(n) {
+  return 'Rp ' + Math.round(n).toLocaleString('id-ID');
+}
+function fmtDate(str) {
+  if (!str) return '';
+  const [y,m,d] = str.split('-');
+  const months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Ags','Sep','Okt','Nov','Des'];
+  return `${parseInt(d)} ${months[parseInt(m)-1]} ${y}`;
+}
+
+// ─── PREVIEW ──────────────────────────────────────────────────────────────────
+function updatePreview() {
+  const vals = getFormVals();
+  const total = (vals.skmPutih * CFG.harga.skmPutih) +
+                (vals.skmCoklat * CFG.harga.skmCoklat) +
+                (vals.minyak * CFG.harga.minyak) +
+                (vals.keju * CFG.harga.keju);
+  document.getElementById('preview-total').textContent = fmt(total);
+}
+
+function getFormVals() {
+  const g = id => { const v = parseFloat(document.getElementById(id).value); return isNaN(v)||v<0?0:v; };
+  return {
+    skmPutih: g('inp-skm-putih'),
+    skmCoklat: g('inp-skm-coklat'),
+    minyak: g('inp-minyak'),
+    keju: g('inp-keju')
+  };
+}
+
+// ─── SUBMIT ───────────────────────────────────────────────────────────────────
+async function submitData() {
+  if (!CFG.apiKey || !CFG.sheetId) {
+    showToast('Isi API Key & Spreadsheet ID dulu di Pengaturan!', true);
+    return;
+  }
+  const tanggal = document.getElementById('inp-tanggal').value;
+  const outlet = document.getElementById('inp-outlet').value;
+  if (!tanggal) { showToast('Pilih tanggal dulu!', true); return; }
+  const vals = getFormVals();
+  const total = (vals.skmPutih * CFG.harga.skmPutih) +
+                (vals.skmCoklat * CFG.harga.skmCoklat) +
+                (vals.minyak * CFG.harga.minyak) +
+                (vals.keju * CFG.harga.keju);
+  if (total === 0) { showToast('Isi minimal satu bahan baku!', true); return; }
+
+  const row = [
+    tanggal, outlet,
+    vals.skmPutih, vals.skmPutih * CFG.harga.skmPutih,
+    vals.skmCoklat, vals.skmCoklat * CFG.harga.skmCoklat,
+    vals.minyak, vals.minyak * CFG.harga.minyak,
+    vals.keju, vals.keju * CFG.harga.keju,
+    total
+  ];
+
+  const btn = document.getElementById('btn-submit');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Menyimpan...';
+
+  try {
+    const url = `https://sheets.googleapis.com/v4/spreadsheets/${CFG.sheetId}/values/${CFG.sheetName}!A:K:append?valueInputOption=USER_ENTERED&key=${CFG.apiKey}`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ values: [row] })
+    });
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.error?.message || 'Gagal menyimpan');
+    }
+    showToast('✓ Data berhasil disimpan!');
+    clearForm();
+    loadTodayLog();
+  } catch(e) {
+    showToast('Error: ' + e.message, true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Simpan ke Google Sheets';
+  }
+}
+
+function clearForm() {
+  ['inp-skm-putih','inp-skm-coklat','inp-minyak','inp-keju'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  updatePreview();
+}
+
+// ─── TODAY LOG ────────────────────────────────────────────────────────────────
+async function loadTodayLog() {
+  if (!CFG.apiKey || !CFG.sheetId) return;
+  const tanggal = document.getElementById('inp-tanggal').value;
+  try {
+    const url = `https://sheets.googleapis.com/v4/spreadsheets/${CFG.sheetId}/values/${CFG.sheetName}!A:K?key=${CFG.apiKey}`;
+    const res = await fetch(url);
+    if (!res.ok) return;
+    const data = await res.json();
+    const rows = (data.values || []).filter(r => r[0] === tanggal);
+    if (rows.length === 0) { document.getElementById('log-card').style.display='none'; return; }
+
+    document.getElementById('log-card').style.display='block';
+    let html = `<table class="log-table"><thead><tr>
+      <th>Outlet</th><th>SKM Putih</th><th>SKM Coklat</th><th>Minyak</th><th>Keju</th><th>Total</th>
+    </tr></thead><tbody>`;
+    rows.forEach(r => {
+      html += `<tr>
+        <td><span class="outlet-pill ${r[1]==='Renon'?'renon':'teuku'}" style="font-size:12px;padding:3px 10px;">
+          <span class="outlet-dot ${r[1]==='Renon'?'renon':'teuku'}"></span>${r[1]}
+        </span></td>
+        <td>${r[2]||0} klg</td><td>${r[4]||0} dus</td><td>${r[6]||0} L</td><td>${r[8]||0} pcs</td>
+        <td style="font-weight:500;">${fmt(parseFloat(r[10])||0)}</td>
+      </tr>`;
+    });
+    html += '</tbody></table>';
+    document.getElementById('log-container').innerHTML = html;
+  } catch(e) {}
+}
+
+// ─── LAPORAN ──────────────────────────────────────────────────────────────────
+async function loadLaporan() {
+  if (!CFG.apiKey || !CFG.sheetId) {
+    document.getElementById('laporan-content').innerHTML = `
+      <div class="empty-state"><div class="empty-state-icon">⚙️</div>
+      <p>Isi API Key & Spreadsheet ID di Pengaturan dulu</p></div>`;
+    return;
+  }
+
+  const bulan = parseInt(document.getElementById('lap-bulan').value);
+  const tahun = parseInt(document.getElementById('lap-tahun').value);
+  const bulanNames = ['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+  document.getElementById('laporan-content').innerHTML = `
+    <div style="text-align:center;padding:40px;color:var(--text3);">
+      <span class="spinner" style="border-color:rgba(0,0,0,.2);border-top-color:var(--text);"></span> Memuat data...
+    </div>`;
+
+  try {
+    const url = `https://sheets.googleapis.com/v4/spreadsheets/${CFG.sheetId}/values/${CFG.sheetName}!A:K?key=${CFG.apiKey}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Gagal mengambil data');
+    const data = await res.json();
+    const allRows = data.values || [];
+
+    const rows = allRows.filter(r => {
+      if (!r[0]) return false;
+      const d = new Date(r[0]);
+      return d.getMonth()+1 === bulan && d.getFullYear() === tahun;
+    });
+
+    if (rows.length === 0) {
+      document.getElementById('laporan-content').innerHTML = `
+        <div class="empty-state"><div class="empty-state-icon">📭</div>
+        <p>Tidak ada data untuk ${bulanNames[bulan]} ${tahun}</p></div>`;
+      return;
+    }
+
+    // Hitung per outlet
+    const outlets = { 'Renon': makeBlank(), 'Teuku Umar': makeBlank() };
+    rows.forEach(r => {
+      const o = outlets[r[1]];
+      if (!o) return;
+      o.skmPutih += parseFloat(r[2])||0;
+      o.skmCoklatDus += parseFloat(r[4])||0;
+      o.minyak += parseFloat(r[6])||0;
+      o.keju += parseFloat(r[8])||0;
+      o.total += parseFloat(r[10])||0;
+    });
+
+    const grandTotal = outlets['Renon'].total + outlets['Teuku Umar'].total;
+
+    let html = `
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total semua outlet</div>
+          <div class="stat-value">${fmt(grandTotal)}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Outlet Renon</div>
+          <div class="stat-value renon">${fmt(outlets['Renon'].total)}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Outlet Teuku Umar</div>
+          <div class="stat-value teuku">${fmt(outlets['Teuku Umar'].total)}</div>
+        </div>
+      </div>`;
+
+    // Detail per outlet
+    ['Renon','Teuku Umar'].forEach(name => {
+      const o = outlets[name];
+      const cls = name==='Renon'?'renon':'teuku';
+      const items = [
+        { nama: 'SKM Putih', qty: o.skmPutih, unit: 'kaleng', harga: CFG.harga.skmPutih },
+        { nama: 'SKM Coklat', qty: o.skmCoklatDus, unit: 'dus', harga: CFG.harga.skmCoklat },
+        { nama: 'Minyak', qty: o.minyak, unit: 'liter', harga: CFG.harga.minyak },
+        { nama: 'Keju', qty: o.keju, unit: 'pcs', harga: CFG.harga.keju },
+      ].filter(i => i.qty > 0);
+
+      html += `<div class="card">
+        <div class="card-header">
+          <span class="outlet-pill ${cls}"><span class="outlet-dot ${cls}"></span>Outlet ${name}</span>
+          <span style="margin-left:auto;font-size:13px;color:var(--text3);">${bulanNames[bulan]} ${tahun}</span>
+        </div>
+        <table class="detail-table">
+          <thead><tr><th>Bahan Baku</th><th>Jumlah</th><th>Satuan Harga</th><th>Subtotal</th></tr></thead>
+          <tbody>`;
+      items.forEach(i => {
+        html += `<tr>
+          <td>${i.nama}</td>
+          <td style="text-align:center;">${i.qty.toLocaleString('id-ID')} ${i.unit}</td>
+          <td style="text-align:center;color:var(--text3);">${fmt(i.harga)}</td>
+          <td>${fmt(i.qty * i.harga)}</td>
+        </tr>`;
+      });
+      if (items.length === 0) {
+        html += `<tr><td colspan="4" style="color:var(--text3);text-align:center;padding:20px;">Tidak ada data</td></tr>`;
+      }
+      html += `</tbody>
+          <tfoot><tr class="subtotal">
+            <td colspan="3">Total ${name}</td>
+            <td>${fmt(o.total)}</td>
+          </tr></tfoot>
+        </table>
+      </div>`;
+    });
+
+    html += `<div class="export-row">
+      <button class="btn-secondary" onclick="exportPDF('${bulanNames[bulan]}', ${tahun})">↓ Export PDF</button>
+    </div>`;
+
+    document.getElementById('laporan-content').innerHTML = html;
+    window._laporanData = { outlets, bulan: bulanNames[bulan], tahun, grandTotal, rows };
+
+  } catch(e) {
+    document.getElementById('laporan-content').innerHTML = `
+      <div class="empty-state"><div class="empty-state-icon">❌</div>
+      <p>Error: ${e.message}</p></div>`;
+  }
+}
+
+function makeBlank() {
+  return { skmPutih:0, skmCoklatDus:0, minyak:0, keju:0, total:0 };
+}
+
+// ─── EXPORT PDF ───────────────────────────────────────────────────────────────
+function exportPDF(bulan, tahun) {
+  const d = window._laporanData;
+  if (!d) return;
+
+  const w = window.open('', '_blank');
+  const bulanNames2 = ['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+  function rowPDF(name, o) {
+    const items = [
+      { nama:'SKM Putih', qty:o.skmPutih, unit:'kaleng', h:CFG.harga.skmPutih },
+      { nama:'SKM Coklat', qty:o.skmCoklatDus, unit:'dus', h:CFG.harga.skmCoklat },
+      { nama:'Minyak', qty:o.minyak, unit:'liter', h:CFG.harga.minyak },
+      { nama:'Keju', qty:o.keju, unit:'pcs', h:CFG.harga.keju },
+    ].filter(i => i.qty > 0);
+    let rows = items.map(i => `<tr>
+      <td>${i.nama}</td>
+      <td style="text-align:center;">${i.qty.toLocaleString('id-ID')} ${i.unit}</td>
+      <td style="text-align:center;">${fmt(i.h)}</td>
+      <td style="text-align:right;">${fmt(i.qty*i.h)}</td>
+    </tr>`).join('');
+    return `<h3 style="margin:20px 0 8px;color:#0F6E56;">Outlet ${name}</h3>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;">
+      <thead><tr style="background:#F0EDE6;">
+        <th style="padding:8px;text-align:left;border:1px solid #E2DDD6;">Bahan Baku</th>
+        <th style="padding:8px;text-align:center;border:1px solid #E2DDD6;">Jumlah</th>
+        <th style="padding:8px;text-align:center;border:1px solid #E2DDD6;">Harga Satuan</th>
+        <th style="padding:8px;text-align:right;border:1px solid #E2DDD6;">Subtotal</th>
+      </tr></thead>
+      <tbody>${rows || '<tr><td colspan="4" style="text-align:center;padding:12px;color:#9E9890;">Tidak ada data</td></tr>'}</tbody>
+      <tfoot><tr style="background:#F7F5F0;font-weight:600;">
+        <td colspan="3" style="padding:8px;border:1px solid #E2DDD6;">Total ${name}</td>
+        <td style="padding:8px;text-align:right;border:1px solid #E2DDD6;">${fmt(o.total)}</td>
+      </tr></tfoot>
+    </table>`;
+  }
+
+  w.document.write(`<!DOCTYPE html><html><head>
+    <meta charset="UTF-8"><title>Laporan ${bulan} ${tahun}</title>
+    <style>body{font-family:sans-serif;padding:30px 40px;color:#1A1714;max-width:700px;margin:0 auto;}
+    @media print{button{display:none!important}}</style>
+  </head><body>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;padding-bottom:16px;border-bottom:2px solid #1A1714;">
+      <div>
+        <h1 style="font-size:22px;margin:0 0 4px;">Laporan Bahan Baku</h1>
+        <p style="color:#6B6560;margin:0;">Periode: ${bulan} ${tahun}</p>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:12px;color:#9E9890;">Dicetak</div>
+        <div style="font-size:13px;">${new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:24px;">
+      <div style="background:#F0EDE6;padding:14px 16px;border-radius:8px;">
+        <div style="font-size:11px;color:#9E9890;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">Grand Total</div>
+        <div style="font-size:18px;font-weight:600;">${fmt(d.grandTotal)}</div>
+      </div>
+      <div style="background:#E1F5EE;padding:14px 16px;border-radius:8px;">
+        <div style="font-size:11px;color:#0F6E56;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">Renon</div>
+        <div style="font-size:18px;font-weight:600;color:#0F6E56;">${fmt(d.outlets['Renon'].total)}</div>
+      </div>
+      <div style="background:#E6F1FB;padding:14px 16px;border-radius:8px;">
+        <div style="font-size:11px;color:#185FA5;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">Teuku Umar</div>
+        <div style="font-size:18px;font-weight:600;color:#185FA5;">${fmt(d.outlets['Teuku Umar'].total)}</div>
+      </div>
+    </div>
+    ${rowPDF('Renon', d.outlets['Renon'])}
+    ${rowPDF('Teuku Umar', d.outlets['Teuku Umar'])}
+    <div style="margin-top:30px;text-align:center;">
+      <button onclick="window.print()" style="padding:10px 28px;background:#1A1714;color:#fff;border:none;border-radius:6px;font-size:14px;cursor:pointer;">Cetak / Simpan PDF</button>
+    </div>
+  </body></html>`);
+  w.document.close();
+}
+
+// ─── SETTINGS ─────────────────────────────────────────────────────────────────
+function saveSettings() {
+  CFG.apiKey = document.getElementById('set-api-key').value.trim();
+  CFG.sheetId = document.getElementById('set-sheet-id').value.trim();
+  CFG.sheetName = document.getElementById('set-sheet-name').value.trim() || 'Data';
+  CFG.harga.skmPutih = parseFloat(document.getElementById('set-p-skm-putih').value)||12000;
+  CFG.harga.skmCoklat = parseFloat(document.getElementById('set-p-skm-coklat').value)||510000;
+  CFG.harga.minyak = parseFloat(document.getElementById('set-p-minyak').value)||22000;
+  CFG.harga.keju = parseFloat(document.getElementById('set-p-keju').value)||5400;
+  localStorage.setItem('bahan-baku-cfg', JSON.stringify(CFG));
+  updateConfigBanner();
+  updatePreview();
+  showToast('✓ Pengaturan disimpan!');
+}
+
+// ─── TOAST ────────────────────────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg, isError=false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (isError?' error':'');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = 'toast'; }, 3000);
+}
+
+init();
+</script>
+</body>
+</html>
